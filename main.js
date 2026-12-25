@@ -50,9 +50,7 @@
   var low = document.getElementById("calc-low");
   var high = document.getElementById("calc-high");
   var out = document.getElementById("calc-out");
-  var heroLow = document.getElementById("hero-low");
-  var heroHigh = document.getElementById("hero-high");
-  var heroFor = document.getElementById("hero-for");
+  var calcFor = document.getElementById("calc-for");
   var estField = document.getElementById("f-estimate");
   var dash = '<span class="dash">&ndash;</span>';
 
@@ -66,7 +64,7 @@
     el.style.setProperty("--p", p + "%");
   }
 
-  function update(syncHero) {
+  function update() {
     var n = Number(emp.value), y = Number(yrs.value), c = country();
     empVal.textContent = n.toLocaleString("en-US") + (n === 300 ? "+" : "");
     yrsVal.textContent = y + (y === 20 ? "+" : "") + " years";
@@ -85,27 +83,18 @@
       out.innerHTML = "<span>" + r.low + "</span> " + dash + " <span>" + r.high + r.suffix + "</span>";
       text = r.low + " - " + r.high + r.suffix;
     }
-    if (syncHero && heroLow) {
-      if (r && !r.upTo) {
-        heroLow.textContent = r.low;
-        heroHigh.textContent = r.high + r.suffix;
-        heroLow.parentElement.querySelector(".dash").style.display = "";
-      } else if (r) {
-        heroLow.textContent = "Up to " + r.upTo;
-        heroHigh.textContent = "";
-        heroLow.parentElement.querySelector(".dash").style.display = "none";
-      }
-      heroFor.textContent = n + (n === 300 ? "+" : "") + " employees \u00b7 " + y + (y === 20 ? "+" : "") + " years \u00b7 " + countryLabel(c);
+    if (calcFor) {
+      calcFor.textContent = n + (n === 300 ? "+" : "") + " employees \u00b7 " + y + (y === 20 ? "+" : "") + " years \u00b7 " + countryLabel(c);
     }
     if (estField) estField.value = text + " (" + n + " employees, " + y + " years, " + countryLabel(c) + ")";
   }
 
-  emp.addEventListener("input", function () { update(true); });
-  yrs.addEventListener("input", function () { update(true); });
+  emp.addEventListener("input", function () { update(); });
+  yrs.addEventListener("input", function () { update(); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name="calc-country"]'), function (r) {
-    r.addEventListener("change", function () { update(true); });
+    r.addEventListener("change", function () { update(); });
   });
-  update(false);
+  update();
 })();
 
 /* Intro request form -> Web3Forms (same pattern as other Exclusive Website Online sites) */
