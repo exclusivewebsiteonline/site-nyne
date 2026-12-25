@@ -167,7 +167,7 @@
     }).catch(function () {
       btn.disabled = false;
       btn.textContent = "Request my introduction";
-      status.innerHTML = 'Sorry, that didn&rsquo;t go through. Please try again, or email <a href="mailto:danny@exclusivewebsite.online?subject=Data%20licensing%20referral">danny@exclusivewebsite.online</a>.';
+      status.innerHTML = 'Sorry, that didn&rsquo;t go through. Please try again, or email <a href="mailto:partnerships@nyne.exclusivewebsite.online?subject=Data%20licensing%20referral">partnerships@nyne.exclusivewebsite.online</a>.';
       status.hidden = false;
     });
   });
