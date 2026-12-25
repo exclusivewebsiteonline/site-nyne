@@ -87,6 +87,19 @@ p { margin: 0 0 1em; }
 .voice-title { font-weight: 700; margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .voice-text { font-size: .9rem; color: var(--muted); margin: 0; }
 .pill { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; background: #f1e6cf; color: #7a5a1e; border-radius: 999px; padding: 3px 9px; font-weight: 700; }
+a.voice-call { align-items: center; margin-top: 22px; padding: 14px 16px; border: 1.5px solid var(--green); border-top: 1.5px solid var(--green); border-radius: 16px; background: var(--green); color: #f6f4ee; text-decoration: none; box-shadow: 0 12px 28px -16px rgba(22, 38, 27, .85); transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+a.voice-call:hover { transform: translateY(-1px); background: var(--green-2); }
+a.voice-call:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+a.voice-call .voice-icon { background: #f6f4ee; color: var(--green); }
+.voice-copy { display: flex; flex-direction: column; min-width: 0; }
+a.voice-call .voice-title { color: #f6f4ee; margin: 0 0 2px; }
+a.voice-call .voice-text { color: #d5e2d4; }
+.voice-number { display: block; font-family: var(--display); font-size: clamp(1.45rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacing: .01em; color: #f6f4ee; font-variant-numeric: tabular-nums; margin: 0 0 3px; }
+.pill-live { background: #d7e6cf; color: #1d3d28; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn-outline-light { border-color: rgba(246, 244, 238, .7); color: #f6f4ee; background: transparent; }
+.btn-outline-light:hover { background: rgba(246, 244, 238, .12); }
+.cta-band a:not(.btn) { color: #f6f4ee; }
 
 /* Steps */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
@@ -218,6 +231,7 @@ input[type=range]::-moz-range-track { height: 10px; border-radius: 999px; backgr
   .brand-text strong { font-size: .92rem; }
   .brand-text small { display: block; font-size: .68rem; line-height: 1.2; }
   .header-row .btn-sm { padding: 8px 12px; font-size: .82rem; white-space: nowrap; }
-  .hero-actions .btn { width: 100%; }
+  .hero-actions .btn, .cta-actions .btn { width: 100%; }
+  a.voice-call { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
