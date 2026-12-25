@@ -1,8 +1,8 @@
 /* Estimated payout range: reproduces the estimator published on nyne.ai/data-partnerships
-   (public page bundle), using the price factor that page served on 2026-12-25. Indicative only. */
+   (public page bundle), using the midpoint (0.125) of the random 0.10-0.15 price factor that page applies on each load. Indicative only. */
 (function () {
   "use strict";
-  var PRICE_FACTOR = 0.14231600743979672;
+  var PRICE_FACTOR = 0.125;
   var CURRENT_YEAR = 2026;
 
   function bucket(n) {
